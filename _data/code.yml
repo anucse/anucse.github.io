@@ -1,0 +1,19 @@
+# The Computing section of the Projects page. "link: github" turns the title into a link
+# once your GitHub username is in _config.yml. For any other address, write url: "https://..."
+
+- title: About 500 LeetCode problems solved
+  side: Algorithms
+  text: I like finding the efficient solution, not just one that works.
+
+- title: LeetCode solutions
+  side: GitHub
+  link: github
+  text: My solutions to these problems, published on GitHub.
+
+- title: Cancer stage classifier
+  side: MAKAUT, with Dr. Sujoy Mistry, August 2022 to June 2023
+  text: B.Tech project. An interactive web application that classifies the stage and substage of cancer from medical data, using logistic regression, support vector, nearest-neighbor, naive Bayes and deep learning models.
+
+- title: TensorFlow Developer Professional Certificate
+  side: DeepLearning.AI, 2022
+  text: Four courses on building neural networks for images, language and time series.

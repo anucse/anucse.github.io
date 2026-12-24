@@ -1,0 +1,32 @@
+---
+title: Projects
+permalink: /projects/
+description: Code and course projects by Anulekha Datta.
+---
+<h1>Projects</h1>
+<p class="lead">Computing, and shorter pieces of work from my courses at IIT Bombay.</p>
+
+<section>
+<h2>Computing</h2>
+<div class="stack">
+{% for item in site.data.code %}
+{% assign link = item.url %}
+{% if item.link == "github" and site.github != "" %}{% assign link = "https://github.com/" | append: site.github %}{% endif %}
+{% include project-row.html side=item.side url=link title=item.title text=item.text %}
+{% endfor %}
+</div>
+</section>
+
+{% for group in site.data.coursework %}
+<section>
+<h2>{{ group.group }}</h2>
+<div class="table-box" role="region" aria-label="{{ group.group }}" tabindex="0">
+<table>
+<thead><tr><th scope="col">Year</th><th scope="col">Project</th><th scope="col">Course and instructor</th></tr></thead>
+<tbody>
+{% for item in group.items %}<tr><td>{{ item.year }}</td><th scope="row">{{ item.title }}</th><td>{{ item.course }}</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</section>
+{% endfor %}

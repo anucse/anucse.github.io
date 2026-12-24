@@ -1,0 +1,51 @@
+# The sections of the About page, in order. The biography itself is in about.html.
+- heading: Education
+  items:
+    - when: 2025 to present
+      title: TU Wien
+      text: Doctoral researcher, modeling and fabrication of RTD oscillators
+    - when: "2025"
+      title: IIT Bombay
+      text: M.Tech, solid state devices
+    - when: "2023"
+      title: MAKAUT, West Bengal
+      text: B.Tech, computer science and engineering
+
+- heading: Industry
+  items:
+    - when: "2025"
+      title: Intel
+      text: Engineer
+
+- heading: Teaching
+  items:
+    - when: January to June 2025
+      title: Growth and characterization of nanoelectronic materials
+      text: Teaching assistant, IIT Bombay, with Prof. Apurba Laha
+    - when: July to December 2024
+      title: Communication skills
+      text: Teaching assistant, IIT Bombay, with Prof. Sandip Mondal, Prof. Swaroop Ganguly and Prof. Prashant Navalkar
+    - when: July to December 2023
+      title: Electronic devices lab
+      text: Teaching assistant, IIT Bombay, with Prof. Apurba Laha and Prof. Saurabh Lodha
+
+- heading: Skills
+  columns:
+    - title: Modeling
+      text: Schrödinger–Poisson, Monte Carlo, Silvaco ATLAS, Sentaurus, 1D-DDCC, HFSS, Mathematica
+    - title: Fabrication and measurement
+      text: Electron-beam and laser lithography, evaporation, sputtering, PECVD, RIE, SEM, AFM, electrical characterization
+    - title: Programming
+      text: Algorithms and data structures, Python, C++, MATLAB, TensorFlow, MySQL
+
+- heading: Certificates and languages
+  items:
+    - when: "2022"
+      title: TensorFlow Developer Professional Certificate
+      text: DeepLearning.AI. Neural networks for images, language and time series.
+    - when: "2020"
+      title: "Mathematics for Machine Learning: Multivariate Calculus"
+      text: Imperial College London, on Coursera
+    - when: Languages
+      title: English and Bengali
+      text: Full professional English, native Bengali

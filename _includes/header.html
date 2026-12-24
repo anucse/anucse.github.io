@@ -1,0 +1,10 @@
+<header class="site-header">
+{% unless page.url == "/" %}<a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endunless %}
+<nav aria-label="Main">
+<a href="{{ '/research/' | relative_url }}"{% if page.url contains "/research/" %} aria-current="page"{% endif %}>Research</a>
+<a href="{{ '/projects/' | relative_url }}"{% if page.url contains "/projects/" %} aria-current="page"{% endif %}>Projects</a>
+{% if site.notes.size > 0 %}<a href="{{ '/notes/' | relative_url }}"{% if page.url contains "/notes/" %} aria-current="page"{% endif %}>Notes</a>{% endif %}
+<a href="{{ '/about/' | relative_url }}"{% if page.url contains "/about/" %} aria-current="page"{% endif %}>About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>

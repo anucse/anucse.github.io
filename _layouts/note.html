@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article>
+<h1 class="note-title">{{ page.title }}</h1>
+{% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+<p class="soft note-date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+<div class="prose">
+{{ content }}
+</div>
+</article>
+<nav class="next" aria-label="More notes"><a class="plain" href="{{ '/notes/' | relative_url }}">All notes</a></nav>

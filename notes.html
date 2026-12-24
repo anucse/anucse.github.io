@@ -1,0 +1,19 @@
+---
+title: Notes
+permalink: /notes/
+description: Short write-ups by Anulekha Datta on device physics, simulation and fabrication.
+---
+<h1>Notes</h1>
+<p class="lead">Short write-ups on device physics, simulation and fabrication.</p>
+<section>
+<div class="stack">
+{% assign sorted = site.notes | sort: "date" | reverse %}
+{% for note in sorted %}
+{% assign link = note.url | relative_url %}
+{% assign when = note.date | date: "%B %Y" %}
+{% include project-row.html side=when url=link title=note.title text=note.description %}
+{% else %}
+<p>The first note is on its way.</p>
+{% endfor %}
+</div>
+</section>

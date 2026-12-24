@@ -1,0 +1,42 @@
+# Newest first inside each group. A new "- group:" makes a new table.
+- group: Simulation
+  items:
+    - year: 2025
+      title: Short-channel effects in AlGaN/GaN HEMTs, in Silvaco ATLAS
+      course: Growth and Characterization of Nanoelectronic Materials, Prof. Apurba Laha
+    - year: 2025
+      title: Field plate optimization of AlGaN/GaN HEMTs, in TCAD
+      course: Growth and Characterization of Nanoelectronic Materials, Prof. Apurba Laha
+    - year: 2024
+      title: Quantum simulation of a GaN/AlN resonant tunneling diode
+      course: Growth and Characterization of Nanoelectronic Materials, Prof. Apurba Laha
+    - year: 2023
+      title: PN junction diode and NPN transistor, in TCAD
+      course: Microelectronics Simulation Lab, Prof. Saurabh Lodha
+    - year: 2023
+      title: MOS capacitor, in Sentaurus TCAD
+      course: Microelectronics Simulation Lab, Prof. Saurabh Lodha
+    - year: 2023
+      title: PN diode, in MATLAB
+      course: Microelectronics Simulation Lab, Prof. Saurabh Lodha
+
+- group: Devices and measurement
+  items:
+    - year: 2024
+      title: Mask design
+      course: Microelectronics Lab, Prof. Apurba Laha and Prof. Swaroop Ganguly
+    - year: 2024
+      title: Capacitance–voltage analysis of a MOS capacitor
+      course: Microelectronics Lab, Prof. Apurba Laha and Prof. Swaroop Ganguly
+    - year: 2024
+      title: MOSFET characterization
+      course: Microelectronics Lab, Prof. Apurba Laha and Prof. Swaroop Ganguly
+
+- group: Studies
+  items:
+    - year: 2025
+      title: Contact engineering in 2D materials for device applications
+      course: 2D Materials and Devices, Prof. Saurabh Lodha
+    - year: 2024
+      title: Binding and unbinding of target molecules on a sensor surface, using a finite state machine
+      course: Biosensors and BioMEMS, Prof. Pradeep Nair

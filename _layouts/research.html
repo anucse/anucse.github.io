@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<h1>{{ page.title }}</h1>
+{% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+<dl class="facts">
+{% if page.where %}<div><dt>Where</dt><dd>{{ page.where }}</dd></div>{% endif %}
+{% if page.supervisor %}<div><dt>Supervisor</dt><dd>{{ page.supervisor }}</dd></div>{% endif %}
+{% if page.when %}<div><dt>When</dt><dd>{{ page.when }}</dd></div>{% endif %}
+{% if page.methods %}<div><dt>Methods</dt><dd>{{ page.methods }}</dd></div>{% endif %}
+</dl>
+{% if page.image %}<figure class="wide"><picture>{% if page.image_phone %}<source media="(max-width: 700px)" srcset="{{ page.image_phone | relative_url }}">{% endif %}<img src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}"></picture>{% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}</figure>{% endif %}
+<div class="prose">
+{{ content }}
+</div>
+{% assign all = site.research | sort: "order" %}
+{% assign next = all | first %}
+{% for item in all %}{% if item.url == page.url %}{% unless forloop.last %}{% assign i = forloop.index %}{% assign next = all[i] %}{% endunless %}{% endif %}{% endfor %}
+{% if next.url != page.url %}<nav class="next" aria-label="More research">
+<p class="soft">Next project</p>
+<a href="{{ next.url | relative_url }}">{{ next.title }}</a>
+</nav>{% endif %}

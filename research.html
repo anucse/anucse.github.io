@@ -1,0 +1,57 @@
+---
+title: Research
+permalink: /research/
+description: Research by Anulekha Datta on oscillators and transistors, from modeling to fabrication.
+---
+<h1>Research</h1>
+<p class="lead">Modeling and making semiconductor devices, with a focus on oscillators and transistors.</p>
+
+{% if site.data.publications %}
+<section>
+<h2>Publications</h2>
+<div class="stack tight">
+{% for item in site.data.publications %}
+<div class="split"><p class="soft">{{ item.year }}</p><div><h3>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3><p>{{ item.authors }}. {{ item.venue }}</p></div></div>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+<section>
+<h2>Current</h2>
+<div class="stack wide-gap">
+{% assign current = site.research | where: "status", "current" | sort: "order" %}
+{% for item in current %}
+<article class="split centered">
+<div>
+{% if item.thumb %}<img class="thumb" src="{{ item.thumb | relative_url }}" alt="{{ item.thumb_alt }}">
+{% elsif item.image %}<img class="thumb" src="{{ item.image | relative_url }}" alt="{{ item.image_alt }}">
+{% else %}<p class="soft side">{{ item.side }}</p>{% endif %}
+</div>
+<div>
+<h3 class="big"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+<p>{{ item.description }}</p>
+<p class="soft below">{{ item.where }}{% if item.supervisor %}, with {{ item.supervisor }}{% endif %}</p>
+</div>
+</article>
+{% endfor %}
+</div>
+</section>
+
+{% assign earlier = site.research | where: "status", "earlier" | sort: "order" %}
+{% if earlier.size > 0 %}
+<section>
+<h2>Earlier</h2>
+<div class="stack">
+{% for item in earlier %}
+{% assign link = item.url | relative_url %}
+{% include project-row.html side=item.side url=link title=item.title text=item.description %}
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+<section>
+<h2>Interests</h2>
+<div class="split"><span></span><p>High-power semiconductors, high electron mobility transistors, nanofabrication, 2D materials, light-emitting diodes, relaxation oscillators, quantum physics and machine learning.</p></div>
+</section>

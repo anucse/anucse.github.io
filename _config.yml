@@ -1,0 +1,36 @@
+# Your details. Anything left as "" stays hidden on the site.
+title: Anulekha Datta
+email: anulekha.datta@tuwien.ac.at
+location: Vienna, Austria
+github: ""      # your GitHub username, for example octocat
+portrait: "/assets/portrait.jpg"   # your photo; to change it, replace this file in assets
+
+tagline: Doctoral researcher at TU Wien
+description: >-
+  Anulekha Datta is a doctoral researcher at TU Wien. She models and fabricates
+  resonant tunneling diode oscillators.
+
+# Site settings. You should not need to change anything below.
+lang: en
+timezone: Europe/Vienna
+future: true
+collections:
+  research:
+    output: true
+    permalink: /research/:name/
+  notes:
+    output: true
+    permalink: /notes/:name/
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+  - scope: { path: "", type: research }
+    values: { layout: research }
+  - scope: { path: "", type: notes }
+    values: { layout: note }
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - README.md
+  - templates

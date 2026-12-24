@@ -1,0 +1,62 @@
+---
+figure: oscillator
+---
+<h1 class="hero-name">{{ site.title }}</h1>
+<div class="hero">
+<p>Doctoral researcher at TU&nbsp;Wien. I&nbsp;model and fabricate resonant tunneling diode oscillators, and study how they lock to an outside signal.</p>
+{% include figures/oscillator.html %}
+</div>
+
+<section>
+<h2>Research</h2>
+<div class="stack">
+{% assign current = site.research | where: "status", "current" | sort: "order" %}
+{% for item in current limit: 4 %}
+{% assign link = item.url | relative_url %}
+{% assign text = item.short | default: item.description %}
+{% include project-row.html side=item.side url=link title=item.title text=text %}
+{% endfor %}
+</div>
+<div class="split"><span></span><p class="more"><a href="{{ '/research/' | relative_url }}">All research</a></p></div>
+</section>
+
+{% if site.notes.size > 0 %}
+<section>
+<h2>Notes</h2>
+<div class="stack">
+{% assign latest = site.notes | sort: "date" | reverse %}
+{% for note in latest limit: 3 %}
+{% assign link = note.url | relative_url %}
+{% assign when = note.date | date: "%B %Y" %}
+{% include project-row.html side=when url=link title=note.title text=note.description %}
+{% endfor %}
+</div>
+<div class="split"><span></span><p class="more"><a href="{{ '/notes/' | relative_url }}">All notes</a></p></div>
+</section>
+{% endif %}
+
+<section>
+<h2>Computing</h2>
+<div class="stack">
+{% include project-row.html side="Algorithms" title="About 500 LeetCode problems solved" text="I like finding the efficient solution, not just one that works." %}
+{% include project-row.html side="Machine learning, 2022" title="TensorFlow Developer Professional Certificate" text="From DeepLearning.AI, on neural networks for images, language and time series." %}
+</div>
+<div class="split"><span></span><p class="more"><a href="{{ '/projects/' | relative_url }}">Code and course projects</a></p></div>
+</section>
+
+<section>
+<h2>Updates</h2>
+<div class="stack tight">
+{% for item in site.data.updates limit: 8 %}
+<div class="split"><p class="soft">{{ item.date }}</p><p>{{ item.text }}</p></div>
+{% endfor %}
+</div>
+</section>
+
+<section>
+<h2>About</h2>
+<div class="split"><span></span><div>
+<p class="large">I started in computer science and moved toward the physics underneath it. I also worked as an engineer at Intel in 2025. Away from work I rescue stray animals, paint and dance.</p>
+<p class="more"><a href="{{ '/about/' | relative_url }}">More about me</a></p>
+</div></div>
+</section>
