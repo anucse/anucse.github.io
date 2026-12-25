@@ -3,8 +3,10 @@ title: Research
 permalink: /research/
 description: Research by Anulekha Datta on oscillators and transistors, from modeling to fabrication.
 ---
+<div class="masthead">
 <h1>Research</h1>
 <p class="lead">Modeling and making semiconductor devices, with a focus on oscillators and transistors.</p>
+</div>
 
 {% if site.data.publications %}
 <section>
@@ -22,8 +24,8 @@ description: Research by Anulekha Datta on oscillators and transistors, from mod
 <div class="stack wide-gap">
 {% assign current = site.research | where: "status", "current" | sort: "order" %}
 {% for item in current %}
-<article class="split centered">
-<div>
+<article class="split centered {% cycle 'sky', 'mint', 'lemon' %}">
+<div class="panel">
 {% if item.thumb %}<img class="thumb" src="{{ item.thumb | relative_url }}" alt="{{ item.thumb_alt }}">
 {% elsif item.image %}<img class="thumb" src="{{ item.image | relative_url }}" alt="{{ item.image_alt }}">
 {% else %}<p class="soft side">{{ item.side }}</p>{% endif %}

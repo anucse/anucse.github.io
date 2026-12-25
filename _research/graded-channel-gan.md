@@ -1,5 +1,6 @@
 ---
 title: Graded-channel GaN transistors
+tint: mint
 status: current
 order: 2
 side: IIT Bombay, since 2024

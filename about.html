@@ -3,14 +3,16 @@ title: About
 permalink: /about/
 description: Background, education, teaching and skills of Anulekha Datta, doctoral researcher at TU Wien.
 ---
-<h1>About</h1>
-<div class="split intro">
-<div>{% if site.portrait != "" %}<img class="portrait" src="{{ site.portrait | relative_url }}" alt="Portrait of {{ site.title }}">{% endif %}</div>
+<div class="masthead">
+<div class="hero-about">
 <div class="large">
+<h1>About me</h1>
 <p>I am a doctoral researcher at TU&nbsp;Wien in Vienna, working on resonant tunneling diode oscillators with Univ. Prof. Michael Feiginov.</p>
 <p>I started in computer science and moved toward the physics underneath it. A master’s in solid state devices at IIT Bombay took me into device simulation and fabrication, and my PhD now combines the two. In 2025 I also worked as an engineer at Intel.</p>
 <p>I have solved about 500 algorithm problems on LeetCode, and I enjoy finding the most efficient solution.</p>
 <p>Away from work I rescue stray animals, paint and dance.</p>
+</div>
+{% if site.portrait != "" %}<div class="photo"><img src="{{ site.portrait | relative_url }}" alt="Portrait of {{ site.title }}"></div>{% endif %}
 </div>
 </div>
 

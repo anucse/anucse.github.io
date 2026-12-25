@@ -1,23 +1,61 @@
 ---
 figure: oscillator
 ---
-<h1 class="hero-name">{{ site.title }}</h1>
 <div class="hero">
-<p>Doctoral researcher at TU&nbsp;Wien. I&nbsp;model and fabricate resonant tunneling diode oscillators, and study how they lock to an outside signal.</p>
-{% include figures/oscillator.html %}
+<div>
+<h1>Anulekha Datta</h1>
+<p class="lead">Doctoral researcher at TU&nbsp;Wien. I&nbsp;model and fabricate resonant tunneling diode oscillators, and study how they lock to an outside signal.</p>
+<div class="actions"><a class="button" href="{{ '/research/' | relative_url }}">See my research</a><a class="button quiet" href="#contact">Get in touch</a></div>
 </div>
+{% if site.portrait != "" %}<div class="photo"><img src="{{ site.portrait | relative_url }}" alt="Portrait of {{ site.title }}"></div>{% endif %}
+</div>
+
+<ul class="proof">
+<li><strong>TU Wien</strong>Doctoral researcher</li>
+<li><strong>Intel</strong>Engineer, 2025</li>
+<li><strong>IIT Bombay</strong>M.Tech, solid state devices</li>
+<li><strong>TensorFlow</strong>Certified developer, 2022</li>
+</ul>
+
+<section class="feature">
+<div>
+<h2>Watch an oscillator find its rhythm</h2>
+<p>This is the kind of circuit I work on. Move the slider to see it change from a smooth wave to slow drifts and sudden jumps.</p>
+</div>
+{% include figures/oscillator.html %}
+</section>
 
 <section>
 <h2>Research</h2>
-<div class="stack">
+<div class="cards">
 {% assign current = site.research | where: "status", "current" | sort: "order" %}
 {% for item in current limit: 4 %}
-{% assign link = item.url | relative_url %}
-{% assign text = item.short | default: item.description %}
-{% include project-row.html side=item.side url=link title=item.title text=text %}
+<article class="card {% cycle 'sky', 'mint', 'lemon' %}">
+<div>
+<p class="soft">{{ item.side }}</p>
+<h3 class="big"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+<p>{{ item.short | default: item.description }}</p>
+</div>
+{% if item.thumb %}<div class="panel"><img class="thumb" src="{{ item.thumb | relative_url }}" alt="{{ item.thumb_alt }}"></div>{% elsif item.image %}<div class="panel"><img class="thumb" src="{{ item.image | relative_url }}" alt="{{ item.image_alt }}"></div>{% endif %}
+</article>
 {% endfor %}
 </div>
-<div class="split"><span></span><p class="more"><a href="{{ '/research/' | relative_url }}">All research</a></p></div>
+<p class="more"><a href="{{ '/research/' | relative_url }}">See all research</a></p>
+</section>
+
+<section>
+<h2>Efficient code, too</h2>
+<div class="cards">
+<div class="card blue">
+<p class="number">~500</p>
+<div><h3 class="big">LeetCode problems solved</h3><p>I like finding the efficient solution, not just one that works.</p></div>
+</div>
+<div class="card lemon">
+<h3 class="big">TensorFlow Developer Professional Certificate</h3>
+<p>From DeepLearning.AI, on neural networks for images, language and time series.</p>
+<p class="more"><a href="{{ '/projects/' | relative_url }}">See code and course projects</a></p>
+</div>
+</div>
 </section>
 
 {% if site.notes.size > 0 %}
@@ -31,18 +69,8 @@ figure: oscillator
 {% include project-row.html side=when url=link title=note.title text=note.description %}
 {% endfor %}
 </div>
-<div class="split"><span></span><p class="more"><a href="{{ '/notes/' | relative_url }}">All notes</a></p></div>
 </section>
 {% endif %}
-
-<section>
-<h2>Computing</h2>
-<div class="stack">
-{% include project-row.html side="Algorithms" title="About 500 LeetCode problems solved" text="I like finding the efficient solution, not just one that works." %}
-{% include project-row.html side="Machine learning, 2022" title="TensorFlow Developer Professional Certificate" text="From DeepLearning.AI, on neural networks for images, language and time series." %}
-</div>
-<div class="split"><span></span><p class="more"><a href="{{ '/projects/' | relative_url }}">Code and course projects</a></p></div>
-</section>
 
 <section>
 <h2>Updates</h2>
@@ -51,12 +79,4 @@ figure: oscillator
 <div class="split"><p class="soft">{{ item.date }}</p><p>{{ item.text }}</p></div>
 {% endfor %}
 </div>
-</section>
-
-<section>
-<h2>About</h2>
-<div class="split"><span></span><div>
-<p class="large">I started in computer science and moved toward the physics underneath it. I also worked as an engineer at Intel in 2025. Away from work I rescue stray animals, paint and dance.</p>
-<p class="more"><a href="{{ '/about/' | relative_url }}">More about me</a></p>
-</div></div>
 </section>
